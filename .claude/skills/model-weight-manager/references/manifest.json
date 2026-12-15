@@ -1,0 +1,40 @@
+{
+  "MagicTryOn_14B_V1": {
+    "repo": "LuckyLiGY/MagicTryOn",
+    "revision": "15ecbb02f884f183b7f8f499acf764468daf01a2",
+    "license": "cc-by-nc-sa-4.0",
+    "files": {
+      "Wan2.1_VAE.pth": [507609880, "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"],
+      "config.json": [455, "556278191ea322656918af3bada906b9396a494f6f5c811ce7dedddda81cab57"],
+      "diffusion_pytorch_model.safetensors": [32897606928, "1254f2b6237e2691a5ffe9ac60772e700a01df1c83d9151f684c0eb66f44a4f7"],
+      "google/umt5-xxl/special_tokens_map.json": [6623, "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d"],
+      "google/umt5-xxl/spiece.model": [4548313, "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"],
+      "google/umt5-xxl/tokenizer.json": [16837417, "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b"],
+      "google/umt5-xxl/tokenizer_config.json": [61728, "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05"],
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth": [4772359047, "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38"],
+      "models_t5_umt5-xxl-enc-bf16.pth": [11361920418, "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"]
+    }
+  },
+  "MagicTryOn_1.3B": {
+    "repo": "LuckyLiGY/MagicTryOn-1.3B",
+    "revision": "115d410f6d66236a03734940e2f44c9c79bcac25",
+    "license": "cc-by-nc-4.0 (transformer); cc-by-nc-sa-4.0 (files shared with MagicTryOn_14B_V1)",
+    "files": {
+      "config.json": [454, "3da102726e9f21d4e8f374e03cfd9c0285db03947458db3db64c55529f7d799e"],
+      "diffusion_pytorch_model.safetensors": [3153367984, "5c0a6a74be94bd042ba35c3001890d7381449ff25448ea6b8411d9c0ce4f5763"],
+      "Wan2.1_VAE.pth": [507609880, "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"],
+      "google/umt5-xxl/special_tokens_map.json": [6623, "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d"],
+      "google/umt5-xxl/spiece.model": [4548313, "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"],
+      "google/umt5-xxl/tokenizer.json": [16837417, "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b"],
+      "google/umt5-xxl/tokenizer_config.json": [61728, "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05"],
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth": [4772359047, "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38"],
+      "models_t5_umt5-xxl-enc-bf16.pth": [11361920418, "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"]
+    }
+  },
+  "MagicTryOn_Turbo": {
+    "repo": "LuckyLiGY/MagicTryOn-Turbo",
+    "revision": "2a8062644aa4fea7cb702ce4ea0a4e2db6c0d430",
+    "license": "cc-by-nc-sa-4.0",
+    "files": {"model.pt": [6307453233, "99e9f442967ca86348ecee2dd40b37c84f6806f37ebe0b20a8045b23bc7a60aa"]}
+  }
+}

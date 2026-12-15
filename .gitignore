@@ -4,3 +4,16 @@ __pycache__/
 samples/
 weights/
 inference/customize/gen_mask/ckpt/
+.DS_Store
+.env
+.env.*
+*.pem
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.pkl
+result/
+datasets/private/
+experiments/**/*.mp4
+experiments/**/*.png
