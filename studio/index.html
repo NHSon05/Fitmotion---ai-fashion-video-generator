@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagicTryOn · Thử đồ trên video</title>
+<link rel="icon" type="image/png" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21211e;--muted:#67675e;--paper:#f7f7f3;--line:#ddded6;--red:#c83c20}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea,a{font:inherit;color:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0;font-weight:550}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:3px solid #598acf;outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid var(--line)}
+nav,main{width:min(1120px,93%);margin:auto}
+nav,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-1px;font-weight:740}
+.brand svg{width:31px;height:31px;fill:var(--red);stroke:none}
+#check{border:1px solid var(--line);border-radius:30px;background:white;padding:8px 14px;font-size:13px}
+#check:before,.dot{content:"";width:8px;height:8px;border-radius:100%;background:#a8a89e}
+#check.ready:before{background:#3b9467}
+.heading{margin:38px 0 28px}
+h1{font-size:clamp(31px,4vw,46px);font-weight:630;line-height:1.18;margin:0;letter-spacing:-.05em}
+p{margin:6px 0 0;color:var(--muted)}
+#reset{font-size:14px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+h2,legend{font-weight:600;margin:0;font-size:16px;letter-spacing:-.02em}
+.card{padding:14px 14px 16px;border-radius:20px;background:white;border:1px solid var(--line);min-width:0}
+.card .row{padding:2px 4px 14px}
+.tag{color:#64655f;background:var(--paper);border-radius:7px;padding:4px 8px;font-size:12px}
+.media{width:100%;display:block;aspect-ratio:3/4;object-fit:contain;border-radius:12px;background:#efefec}
+img.media{background:#fafafa;mix-blend-mode:multiply}
+.garment{border-radius:12px;background:#f5f5f2;overflow:hidden}
+.plus{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);height:42px;width:42px;border:1px solid var(--line);border-radius:50%;background:white;display:grid;place-items:center;box-shadow:0 3px 10px #0001}
+.pick{margin-top:14px;border:1px solid var(--line);width:100%;border-radius:10px;height:42px;font-size:14px}
+.hint{text-align:center;font-size:12px;margin-top:8px;overflow-wrap:anywhere}
+aside{padding:12px 0 10px 6px;min-width:0}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.choices{margin:12px 0 22px;display:flex;gap:7px}
+.choices label{flex:1;text-align:center}
+.choices input{position:absolute;opacity:0;width:1px}
+.choices span{display:block;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;font-size:14px;font-weight:550;padding:11px 0}
+.choices input:checked+span{background:var(--ink);color:white;border-color:var(--ink)}
+.choices input:focus-visible+span{outline:3px solid #598acf;outline-offset:3px}
+.dim{font-weight:400;color:var(--muted);font-size:13px}
+textarea{display:block;background:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;width:100%;resize:vertical;font-size:14px}
+.primary{background:var(--red);color:white;border-radius:12px;width:100%;padding:14px;font-weight:600;margin:24px 0 8px;font-size:16px}
+.primary:enabled:hover{background:#ac2d14;color:white}
+.primary:disabled{cursor:not-allowed;background:#deded8;color:#63635b;opacity:1}
+#preview{font-size:14px;margin:18px 0 -8px}
+#preview a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.details{padding:16px 0;border-top:1px solid var(--line);margin-top:18px;color:var(--muted);font-size:13px}
+summary{cursor:pointer;font-weight:600}
+#status{color:var(--ink);background:#f0efe8;padding:12px 16px;border-radius:10px;margin:0 0 18px;overflow-wrap:anywhere}
+#status:empty,[hidden]{display:none!important}
+#status.error{color:#9b311a;background:#ffece5}
+#output{background:#191918;max-height:56vh;width:100%;display:block;border-radius:12px}
+#download{color:var(--red);font-weight:600}
+#back{margin:14px 0 0}
+@media(max-width:960px){.workspace{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.card{padding:10px}h2{font-size:14px}.tag{font-size:11px}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}main{max-width:640px}.heading{margin:26px 0 22px}.pair{gap:10px}.plus{width:30px;height:30px}aside{padding:0}.card .row{padding:1px 0 8px}.pick{font-size:13px}.hint{font-size:11px}}
+@media(max-width:520px){nav{height:60px}.brand{font-size:18px}.brand svg{width:24px}.heading p{font-size:13px}.heading{align-items:start}#reset{font-size:0;gap:0;margin-top:9px}.card{border-radius:13px;padding:7px}.tag{display:none}.pick{font-size:12px;gap:4px}.pick svg{width:15px}.plus{top:43%}h2{font-size:13px}.hint{margin:7px 0 3px}}
+</style>
+<svg style="display:none" aria-hidden="true"><symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol></svg>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M0 16Q14 14 16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16"/><circle cx="26" cy="5" r="4"/></svg>MagicTryOn</div>
+<a id="setup" href="/setup" target="_blank" rel="noopener">Hướng dẫn</a>
+<button hidden id="check" title="Kiểm tra kết nối SSH và model trên GPU">Kiểm tra GPU</button>
+</nav></header>
+<main>
+<div class="heading"><div><h1>Thử đồ trên video</h1><p>Giữ chuyển động của người mẫu và thay trang phục bằng một ảnh.</p></div>
+<button id="reset" aria-label="Dùng lại mẫu"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Dùng lại mẫu</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<form id="studio" class="workspace">
+<div class="pair" id="inputs">
+<section class="card"><div class="row"><h2>Video người mẫu</h2><span class="tag" id="vtag">Mẫu</span></div>
+<video class="media" id="source" aria-label="Xem trước đoạn video gốc" src="/sample/video#t=0.8" muted playsinline controls preload="auto" loop></video>
+<input hidden id="video" type="file" accept="video/mp4">
+<button type="button" class="pick" id="pickVideo"><svg><use href="#upload"/></svg>Chọn video</button>
+<p class="hint" id="vname">MP4 · Tối đa 64 MB</p></section>
+<section class="card"><div class="row"><h2>Ảnh trang phục</h2><span class="tag" id="ctag">Mẫu</span></div>
+<div class="garment"><img class="media" id="garment" src="/sample/cloth" alt="Ảnh trang phục đã chọn"></div>
+<input hidden id="cloth" type="file" accept="image/jpeg,image/png">
+<button type="button" class="pick" id="pickCloth"><svg><use href="#upload"/></svg>Chọn ảnh</button>
+<p class="hint" id="cname">JPG, PNG · Tối đa 8 MB</p></section>
+<div class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></div>
+</div>
+<section id="result" class="card" hidden><div class="row"><h2>Video đã thay đồ</h2><a id="download" download="MagicTryOn.mp4">Tải MP4 ↓</a></div>
+<video id="output" aria-label="Kết quả thử trang phục" controls loop playsinline></video><button id="back" type="button">← Quay lại đầu vào</button></section>
+<aside>
+<fieldset><legend>Chạy mô hình trên</legend><div class="choices">
+<label><input type="radio" name="engine" value="mac" checked><span>Mac · 1.3B</span></label>
+<label><input type="radio" name="engine" value="cloud"><span>GPU Linux · 14B</span></label>
+</div></fieldset>
+<p id="localHint" style="margin-bottom:20px">Thử áo trên đoạn video mẫu dài <strong>1 giây</strong>. Chọn ảnh áo của bạn hoặc dùng áo đỏ có sẵn. Dữ liệu ở lại trên Mac.</p>
+<fieldset class="cloud"><legend>Vùng thay đồ</legend><div class="choices">
+<label><input type="radio" name="category" value="upper_body" checked><span>Áo</span></label>
+<label><input type="radio" name="category" value="lower_body"><span>Quần</span></label>
+<label><input type="radio" name="category" value="dresses"><span>Đầm</span></label>
+</div></fieldset>
+<fieldset class="cloud"><legend>Thời lượng <span class="dim">· Xem lặp đoạn đã chọn</span></legend><div class="choices">
+<label><input type="radio" name="seconds" value="1"><span>1 giây</span></label>
+<label><input type="radio" name="seconds" value="2" checked><span>2 giây</span></label>
+<label><input type="radio" name="seconds" value="4"><span>4 giây</span></label>
+</div></fieldset>
+<label for="description"><strong>Mô tả trang phục</strong> <span class="dim">· Tùy chọn</span></label>
+<textarea id="description" name="description" rows="3" maxlength="400" placeholder="Ví dụ: a red T-shirt with a graphic print"></textarea>
+<p id="preview">Bạn đang xem video gốc trên Mac. Để thay đồ, hãy kết nối máy Linux rồi bấm <strong>Kiểm tra GPU</strong>. <a href="/setup" target="_blank" rel="noopener">Hướng dẫn kết nối GPU</a></p>
+<button class="primary" id="render" type="submit" disabled><svg viewBox="0 0 24 24"><path d="M10 4Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-8ZM19 2v6m-3-3h6"/></svg><span>Tạo video</span></button>
+<p class="hint" id="format">MP4 · 16 fps · Cạnh dài tối đa 512 px · Không âm thanh</p>
+<details class="details"><summary>Máy GPU và quyền riêng tư</summary>
+<p>Video riêng bắt đầu từ giây đầu tiên. Video mẫu bỏ qua 0,8 giây chuyển cảnh. Chỉ chế độ GPU Linux gửi tệp và mô tả qua SSH khi bạn bấm Tạo video. Thư mục tạm được dọn sau mỗi lượt chạy bình thường.</p>
+<p>Dùng video một người, đủ sáng, thấy rõ vùng cần thay. Hãy tải kết quả về trước khi đóng trang.</p></details>
+</aside>
+</form>
+</main>
+<script>
+const el=id=>document.getElementById(id), form=el('studio'), source=el('source'), output=el('output')
+function message(text='',error=false){el('status').textContent=text;el('status').classList.toggle('error',error)}
+function edit(){output.pause();el('inputs').hidden=false;el('result').hidden=true}
+el('back').onclick=edit
+function preview(id,media,tag,name,max,fallback){
+  const file=el(id).files[0]
+  if(file && (!file.size || file.size>max*1024**2)){
+    el(id).value='';message('Chọn tệp không rỗng, tối đa '+max+' MB.',true)
+  }
+  const chosen=el(id).files[0]
+  URL.revokeObjectURL(media.src)
+  media.src=chosen?URL.createObjectURL(chosen):'/sample/'+id+(id==='video'?'#t=0.8':'')
+  el(tag).textContent=chosen?'Của bạn':'Mẫu'
+  el(name).textContent=chosen?chosen.name:fallback
+}
+for(const [id,media,tag,name,max,fallback] of [
+  ['video',source,'vtag','vname',64,'MP4 · Tối đa 64 MB'],
+  ['cloth',el('garment'),'ctag','cname',8,'JPG, PNG · Tối đa 8 MB']]){
+  el(id).onchange=()=>{message();preview(id,media,tag,name,max,fallback)}
+  media.onerror=()=>message('Trình duyệt không đọc được tệp. Hãy dùng MP4 (H.264) và ảnh JPG hoặc PNG.',true)
+}
+function clipStart(){return el('video').files.length?0:0.8}
+source.ontimeupdate=()=>{
+  if(!source.paused && source.currentTime>=clipStart()+Number(form.elements.seconds.value))source.currentTime=clipStart()
+}
+form.elements.seconds.forEach(radio=>radio.onchange=()=>{source.currentTime=clipStart()})
+el('pickVideo').onclick=()=>el('video').click()
+el('pickCloth').onclick=()=>el('cloth').click()
+function local(){return form.elements.engine.value==='mac'}
+function mode(){
+  const mac=local()
+  edit();message()
+  el('check').hidden=mac
+  el('setup').hidden=el('localHint').hidden=!mac
+  el('render').setAttribute('aria-describedby',mac?'localHint':'preview')
+  el('pickVideo').hidden=mac
+  document.querySelectorAll('.cloud').forEach(group=>group.hidden=mac)
+  if(mac){
+    form.elements.category.value='upper_body'
+    if(el('video').files.length){el('video').value='';el('video').onchange()}
+  }
+  form.elements.seconds.value=mac?'1':'2'
+  source.currentTime=clipStart()
+  el('vname').textContent=mac?'Video mẫu · 1 giây':el('video').files[0]?.name||'MP4 · Tối đa 64 MB'
+  el('format').textContent=mac?'MP4 · 192 × 256 · 8 fps · Không âm thanh':'MP4 · 16 fps · Cạnh dài tối đa 512 px · Không âm thanh'
+  gpuState()
+}
+form.elements.engine.forEach(radio=>radio.onchange=mode)
+el('reset').onclick=()=>{
+  const engine=form.elements.engine.value
+  form.reset();form.elements.engine.value=engine
+  el('video').onchange();el('cloth').onchange();mode()
+}
+function gpuState(name){
+  el('check').textContent=name||'Kiểm tra GPU'
+  el('check').classList.toggle('ready',!!name)
+  el('preview').hidden=local()||!!name
+  el('render').disabled=!local()&&!name
+}
+mode()
+async function request(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'X-TryOn':'1'},body})
+  if(r.status===503)gpuState()
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(typeof e.detail==='string'?e.detail:'Vui lòng kiểm tra tệp và thử lại.')}
+  return r
+}
+el('check').onclick=async()=>{
+  if(local())return
+  const b=el('check');b.disabled=true;el('render').disabled=true;b.textContent='Đang kiểm tra…';message()
+  form.elements.engine.forEach(r=>r.disabled=true);el('reset').disabled=true
+  try{const data=await (await request('/check',new FormData())).json();gpuState(data.gpu);message('GPU và trọng số MagicTryOn đã sẵn sàng.')}
+  catch(e){gpuState();message(e.message,true)}
+  finally{b.disabled=false;form.elements.engine.forEach(r=>r.disabled=false);el('reset').disabled=false}
+}
+form.onsubmit=async event=>{
+  event.preventDefault()
+  if(el('render').disabled)return
+  const data=new FormData(form)
+  for(const id of ['video','cloth'])if(el(id).files[0])data.append(id,el(id).files[0])
+  if(data.get('category')!=='upper_body'&&!data.has('cloth'))return message('Ảnh mẫu là áo. Hãy chọn ảnh trang phục phù hợp.',true)
+  source.pause();output.pause()
+  const controls=document.querySelectorAll('button, input, textarea')
+  controls.forEach(b=>b.disabled=true)
+  message(local()?'Đang chạy MagicTryOn 1.3B trên Mac. Quá trình này có thể mất vài phút. Hãy giữ trang mở.':'Đang gửi yêu cầu đến GPU. Giữ trang này mở trong lúc tạo video.')
+  try{
+    const blob=await (await request('/render',data)).blob()
+    URL.revokeObjectURL(output.src);output.src=el('download').href=URL.createObjectURL(blob)
+    el('inputs').hidden=true;el('result').hidden=false;message('Video đã sẵn sàng. Hãy tải MP4 để lưu vào máy.')
+  }catch(e){message(e.message,true)}
+  finally{controls.forEach(b=>b.disabled=false);el('render').disabled=!el('preview').hidden}
+}
+</script>
+</html>

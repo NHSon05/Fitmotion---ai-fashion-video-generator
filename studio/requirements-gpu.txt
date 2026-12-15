@@ -1,0 +1,17 @@
+# Install the CUDA builds of torch and torchvision first.
+accelerate==1.5.2
+diffusers==0.32.2
+einops==0.8.1
+huggingface-hub==0.29.3
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+numpy==1.26.4
+omegaconf==2.3.0
+opencv-python-headless==4.11.0.86
+pillow==10.4.0
+protobuf==5.29.4
+safetensors==0.5.3
+scipy==1.15.2; sys_platform != "darwin"
+scipy==1.17.1; sys_platform == "darwin"
+sentencepiece==0.2.0
+transformers==4.50.1

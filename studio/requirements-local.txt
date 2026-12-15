@@ -1,0 +1,4 @@
+-r requirements-mac.txt
+-r requirements-gpu.txt
+torch==2.9.1
+torchvision==0.24.1
