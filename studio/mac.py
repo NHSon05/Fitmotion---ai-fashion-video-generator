@@ -71,7 +71,7 @@ def run_worker(data=None, *, local=False):
         log = run.stderr.decode(errors="replace").strip()
         print(log, flush=True)
         if local and "ModuleNotFoundError" in log:
-            raise HTTPException(503, "Cài thư viện Mac bằng .venv-mac/bin/python -m pip install -r studio/requirements-local.txt")
+            raise HTTPException(503, "Cài thư viện Mac bằng .venv-mac/bin/python -m pip install -r studio/requirements-local.txt và cài Detectron2 theo Hướng dẫn.")
         if not local and run.returncode == 255:
             if "Could not resolve hostname" in log:
                 raise HTTPException(503, f"Mac chưa tìm thấy máy ‘{SSH[-1]}’. Kiểm tra HostName trong ~/.ssh/config hoặc xem hướng dẫn kết nối GPU.")
@@ -93,8 +93,8 @@ def render(video: UploadFile | None = None, cloth: UploadFile | None = None,
     if not busy.acquire(blocking=False):
         raise HTTPException(409, "GPU đang xử lý một video khác.")
     try:
-        if engine == "mac" and (video or category != "upper_body" or seconds != 1):
-            raise HTTPException(400, "Mac 1.3B hỗ trợ thử áo trong 1 giây trên video mẫu.")
+        if engine == "mac" and (category != "upper_body" or seconds != 1):
+            raise HTTPException(400, "Mac 1.3B hỗ trợ thử áo trong 1 giây.")
         if category != "upper_body" and not cloth:
             raise HTTPException(400, "Hãy chọn ảnh trang phục phù hợp với vùng cần thay.")
         if video and not 0 < video.size <= 64 * 1024**2 or cloth and not 0 < cloth.size <= 8 * 1024**2:
