@@ -44,14 +44,28 @@ class MacTests(unittest.TestCase):
             run.return_value.stdout = mac.VIDEO.read_bytes()
             mac.render(None, None, "upper_body", 1, "", "mac")
             self.assertEqual(run.call_args.args[0], [mac.sys.executable, str(mac.ROOT / "studio/worker.py"), "--mac"])
-            for video, category, seconds in [(object(), "upper_body", 1), (None, "lower_body", 1), (None, "upper_body", 2)]:
+            for category, seconds in [("lower_body", 1), ("upper_body", 2)]:
                 with self.assertRaises(mac.HTTPException) as error:
-                    mac.render(video, None, category, seconds, "", "mac")
+                    mac.render(None, None, category, seconds, "", "mac")
                 self.assertEqual(error.exception.status_code, 400)
             run.assert_called_once()
+            clip = mac.VIDEO.read_bytes()
+            mac.render(mac.UploadFile(BytesIO(clip), size=len(clip)), None, "upper_body", 1, "", "mac")
+            self.assertEqual(run.call_args.args[0][-1], "--mac")
+            self.assertTrue(run.call_args.kwargs["input"].endswith(clip))
 
 
 class VideoTests(unittest.TestCase):
+    @unittest.skipUnless((worker.CUSTOM / "gen_mask/ckpt/humanparsing/parsing_atr.onnx").is_file(), "mask checkpoints")
+    def test_local_custom_video(self):
+        with TemporaryDirectory() as work:
+            streams, length, *_ = worker.prepare(
+                Path(work), dict(seconds=1, category="upper_body", description=""),
+                (worker.SAMPLE / "videos/1233058_detail.mp4").read_bytes(), b"", mac=True)
+            self.assertEqual(length, 8)
+            for stream in streams:
+                self.assertEqual([x.shape for x in stream], [streams[0][0].shape] * 9)
+
     def test_local_custom_top(self):
         from PIL import Image
         with TemporaryDirectory() as work:

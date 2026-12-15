@@ -4,20 +4,21 @@
 
 ## 1. Thử áo ngay trên Mac
 
-Dùng Python 3.12 cho Apple Silicon. Chạy tại thư mục gốc Magic-TryOn. Hai lệnh cài thư viện và tải model chỉ cần chạy khi thiết lập. Nếu cổng 7860 đang phục vụ Studio, mở trang hiện tại thay vì khởi động thêm tiến trình.
+Dùng Python 3.12 cho Apple Silicon. Chạy tại thư mục gốc Magic-TryOn. Các lệnh cài thư viện và tải model chỉ cần chạy khi thiết lập. Biên dịch Detectron2 cần Xcode Command Line Tools (`xcode-select --install`). Nếu cổng 7860 đang phục vụ Studio, mở trang hiện tại thay vì khởi động thêm tiến trình.
 
 ```bash
 python3.12 -m venv .venv-mac
 .venv-mac/bin/python -m pip install -r studio/requirements-local.txt
+.venv-mac/bin/python -m pip install --no-build-isolation -c studio/requirements-local.txt ./inference/customize/detectron2
 .venv-mac/bin/python studio/download_mac.py
 .venv-mac/bin/python -m uvicorn studio.mac:app --host 127.0.0.1 --port 7860
 ```
 
-Trình tải kiểm tra SHA-256 của từng tệp và lưu khoảng 19,8 GB vào `weights/MagicTryOn_1.3B`. Chạy lại lệnh tải để tiếp tục nếu mạng bị ngắt. Sau khi cài xong, chế độ Mac chạy ngoại tuyến.
+Trình tải kiểm tra SHA-256 của từng tệp và lưu khoảng 19,8 GB vào `weights/MagicTryOn_1.3B`, cùng 0,74 GB checkpoint tạo mask vào `inference/customize/gen_mask/ckpt`. Chạy lại lệnh tải để tiếp tục nếu mạng bị ngắt. Lần đầu dùng video riêng cần mạng để tải thêm trọng số DensePose (256 MB). Sau đó chế độ Mac chạy ngoại tuyến.
 
-Mở [Studio](http://127.0.0.1:7860), chọn **Mac · 1.3B → Tạo video → Tải MP4**. Bạn có thể bấm **Chọn ảnh** để thử một áo khác, tốt nhất là ảnh chính diện trên nền trơn. Mô tả tiếng Anh là tùy chọn. Ảnh tự chọn dùng Canny để lấy đường nét nên có thể mất chi tiết so với ảnh mẫu có sẵn AniLines.
+Mở [Studio](http://127.0.0.1:7860), chọn **Mac · 1.3B → Tạo video → Tải MP4**. Bấm **Chọn video** để dùng video MP4 của bạn: một người, đủ sáng, thấy rõ thân trên và hai tay ngay từ đầu. Bạn có thể bấm **Chọn ảnh** để thử một áo khác, tốt nhất là ảnh chính diện trên nền trơn. Mô tả tiếng Anh là tùy chọn. Ảnh tự chọn dùng Canny để lấy đường nét nên có thể mất chi tiết so với ảnh mẫu có sẵn AniLines.
 
-Bản thử dùng đoạn 1 giây của video mẫu có sẵn vùng áo và tư thế, 192 × 256 px, 8 fps, 10 bước, không âm thanh. Model xử lý 9 khung hình và bỏ khung đệm khi xuất. Mỗi lượt nạp lại model và giải phóng bộ nhớ khi xong. Giữ trang mở đến khi nhận kết quả.
+Bản thử dùng 1 giây đầu của video, cạnh dài tối đa 256 px, 8 fps, 10 bước, không âm thanh. Video mẫu có sẵn vùng áo và tư thế. Với video riêng, Mac tự tạo hai phần này trên CPU, thêm khoảng 30 giây. Model xử lý 9 khung hình và bỏ khung đệm khi xuất. Mỗi lượt nạp lại model và giải phóng bộ nhớ khi xong. Giữ trang mở đến khi nhận kết quả.
 
 ## 2. Khi đã có máy GPU
 

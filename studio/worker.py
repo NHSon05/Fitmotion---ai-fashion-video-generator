@@ -59,8 +59,8 @@ def prepare(folder, meta, video, cloth, *, mac=False):
     import numpy as np
 
     category, seconds = meta["category"], meta["seconds"]
-    if mac and (video or category != "upper_body" or seconds != 1):
-        raise ValueError("Mac 1.3B hỗ trợ thử áo trong 1 giây trên video mẫu.")
+    if mac and (category != "upper_body" or seconds != 1):
+        raise ValueError("Mac 1.3B hỗ trợ thử áo trong 1 giây.")
     if category not in ("upper_body", "lower_body", "dresses") or not 1 <= seconds <= 4:
         raise ValueError("Thông số video không hợp lệ.")
     source = SAMPLE / "videos/1219222_detail.mp4"
@@ -82,12 +82,15 @@ def prepare(folder, meta, video, cloth, *, mac=False):
         images.mkdir()
         for i, rgb in enumerate(clip):
             Image.fromarray(rgb).save(images / f"{i:04}.png")
-        subprocess.run([sys.executable, CUSTOM / "gen_mask/app_mask.py", "--folder", folder,
-                        "--category", category], check=True)
+        try:
+            subprocess.run([sys.executable, CUSTOM / "gen_mask/app_mask.py", "--folder", folder,
+                            "--category", category], check=True)
+        except subprocess.CalledProcessError:
+            raise ValueError("Không tạo được vùng trang phục. Chọn video một người, thấy rõ thân trên và hai tay ngay từ đầu.") from None
         subprocess.run([sys.executable, DENSE / "apply_net.py", "show",
                         DENSE / "configs/densepose_rcnn_R_50_FPN_s1x.yaml",
                         "https://dl.fbaipublicfiles.com/densepose/densepose_rcnn_R_50_FPN_s1x/165712039/model_final_162be9.pkl",
-                        images, folder, "dp_segm"], check=True)
+                        images, folder, "dp_segm", *(["--opts", "MODEL.DEVICE", "cpu"] if mac else [])], check=True)
         mask, masked, pose = [], [], []
         for i, frame in enumerate(clip):
             region = np.array(Image.open(folder / f"mask/{i:04}_mask.png").convert("RGB"))

@@ -99,13 +99,13 @@ summary{cursor:pointer;font-weight:600}
 <label><input type="radio" name="engine" value="mac" checked><span>Mac · 1.3B</span></label>
 <label><input type="radio" name="engine" value="cloud"><span>GPU Linux · 14B</span></label>
 </div></fieldset>
-<p id="localHint" style="margin-bottom:20px">Thử áo trên đoạn video mẫu dài <strong>1 giây</strong>. Chọn ảnh áo của bạn hoặc dùng áo đỏ có sẵn. Dữ liệu ở lại trên Mac.</p>
+<p id="localHint" style="margin-bottom:20px">Thử áo trên <strong>1 giây</strong> đầu của video. Chọn video một người, thấy rõ thân trên và hai tay, hoặc dùng mẫu có sẵn. Dữ liệu ở lại trên Mac.</p>
 <fieldset class="cloud"><legend>Vùng thay đồ</legend><div class="choices">
 <label><input type="radio" name="category" value="upper_body" checked><span>Áo</span></label>
 <label><input type="radio" name="category" value="lower_body"><span>Quần</span></label>
 <label><input type="radio" name="category" value="dresses"><span>Đầm</span></label>
 </div></fieldset>
-<fieldset class="cloud"><legend>Thời lượng <span class="dim">· Xem lặp đoạn đã chọn</span></legend><div class="choices">
+<fieldset class="cloud"><legend>Thời lượng</legend><div class="choices">
 <label><input type="radio" name="seconds" value="1"><span>1 giây</span></label>
 <label><input type="radio" name="seconds" value="2" checked><span>2 giây</span></label>
 <label><input type="radio" name="seconds" value="4"><span>4 giây</span></label>
@@ -144,9 +144,6 @@ for(const [id,media,tag,name,max,fallback] of [
   media.onerror=()=>message('Trình duyệt không đọc được tệp. Hãy dùng MP4 (H.264) và ảnh JPG hoặc PNG.',true)
 }
 function clipStart(){return el('video').files.length?0:0.8}
-source.ontimeupdate=()=>{
-  if(!source.paused && source.currentTime>=clipStart()+Number(form.elements.seconds.value))source.currentTime=clipStart()
-}
 form.elements.seconds.forEach(radio=>radio.onchange=()=>{source.currentTime=clipStart()})
 el('pickVideo').onclick=()=>el('video').click()
 el('pickCloth').onclick=()=>el('cloth').click()
@@ -157,16 +154,11 @@ function mode(){
   el('check').hidden=mac
   el('setup').hidden=el('localHint').hidden=!mac
   el('render').setAttribute('aria-describedby',mac?'localHint':'preview')
-  el('pickVideo').hidden=mac
   document.querySelectorAll('.cloud').forEach(group=>group.hidden=mac)
-  if(mac){
-    form.elements.category.value='upper_body'
-    if(el('video').files.length){el('video').value='';el('video').onchange()}
-  }
+  if(mac)form.elements.category.value='upper_body'
   form.elements.seconds.value=mac?'1':'2'
   source.currentTime=clipStart()
-  el('vname').textContent=mac?'Video mẫu · 1 giây':el('video').files[0]?.name||'MP4 · Tối đa 64 MB'
-  el('format').textContent=mac?'MP4 · 192 × 256 · 8 fps · Không âm thanh':'MP4 · 16 fps · Cạnh dài tối đa 512 px · Không âm thanh'
+  el('format').textContent=mac?'MP4 · 8 fps · Cạnh dài tối đa 256 px · Không âm thanh':'MP4 · 16 fps · Cạnh dài tối đa 512 px · Không âm thanh'
   gpuState()
 }
 form.elements.engine.forEach(radio=>radio.onchange=mode)
