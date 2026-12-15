@@ -1,8 +1,7 @@
 
-![logo](asset/logo.png)
 <h2 align="center"> 
-  <a href="https://arxiv.org/abs/2505.21325v2">
-    MagicTryOn: Harnessing Diffusion Transformer for Garment-Preserving Video Virtual Try-on
+  <a href="#">
+    Harnessing Diffusion Transformer for Garment-Preserving Video Virtual Try-on
   </a>
 </h2>
 
