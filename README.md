@@ -11,14 +11,8 @@
 <a href="http://www.apache.org/licenses/LICENSE-2.0"><img src='https://img.shields.io/badge/License-CC BY--NC--SA--4.0-lightgreen?style=flat&logo=Lisence' alt='License'></a>&nbsp;
 
 
-**MagicTryOn** is a video virtual try-on framework based on a large-scale video diffusion Transformer. ***1) It adopts Wan2.1 diffusion Transformer as the backbone*** and ***2) employs full self-attention to model spatiotemporal consistency***. ***3) A coarse-to-fine garment preservation strategy is introduced, along with a mask-aware loss to enhance garment region fidelity***.
+**Fitmotion---ai-fashion-video-generator** is a video virtual try-on framework based on a large-scale video diffusion Transformer. ***1) It adopts Wan2.1 diffusion Transformer as the backbone*** and ***2) employs full self-attention to model spatiotemporal consistency***. ***3) A coarse-to-fine garment preservation strategy is introduced, along with a mask-aware loss to enhance garment region fidelity***.
 ![method](asset/model.png)
-
-## 📣 News 
-- **`2026/04/19`**: 🎉 We have updated the MagicTryOn-Trubo 🤗[**HuggingFace**](https://huggingface.co/LuckyLiGY/MagicTryOn-Turbo).
-- **`2025/12/26`**: 🎉 We have updated the MagicTryOn-1.3B 🤗[**HuggingFace**](https://huggingface.co/LuckyLiGY/MagicTryOn-1.3B).
-- **`2025/06/09`**: 🎉 We are excited to announce that the ***code*** of [**MagicTryOn**](https://github.com/vivoCameraResearch/Magic-TryOn/) have been released! Check it out! ***The weights are released ！！！***. You can download the weights from 🤗[**HuggingFace**](https://huggingface.co/LuckyLiGY/MagicTryOn).
-- **`2025/05/27`**: Our [**Paper on ArXiv**](https://arxiv.org/abs/2505.21325v2) is available 🥳!
 
 ## ✅ To-Do List for MagicTryOn Release
 - ✅ Release the source code
@@ -26,9 +20,6 @@
 - ✅ Release the customized try-on utilities
 - ✅ Release the MagicTryOn-1.3B weights 
 - ✅ Release the MagicTryOn-Turbo
-
-## 🤝 Community Support
-The current version of MagicTryOn is trained on public datasets including VITON-HD, DressCode, and ViViD. If the community is interested in training MagicTryOn on in-the-wild datasets to better support real-world virtual try-on scenarios, please feel free to contact us. We are happy to provide the corresponding training scripts.
 
 ## 😍 Installation
 
@@ -45,7 +36,7 @@ If you encounter an error while installing Flash Attention, please [**manually d
 
 Use the following command to download the weights:
 ```PowerShell
-cd Magic-TryOn
+cd Fitmotion---ai-fashion-video-generator
 HF_ENDPOINT=https://hf-mirror.com huggingface-cli download LuckyLiGY/MagicTryOn --local-dir ./weights/MagicTryOn_14B_V1
 ```
 
@@ -138,12 +129,6 @@ CUDA_VISIBLE_DEVICES=0 python inference/video_tryon/predict_video_tryon_customiz
 
 ## 😘 Acknowledgement
 Our code is modified based on [VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun/tree/main). We adopt [Wan2.1-I2V-14B](https://github.com/Wan-Video/Wan2.1) as the base model. We use [SCHP](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing/tree/master), [openpose](https://github.com/CMU-Perceptual-Computing-Lab/openpose), and [DensePose](https://github.com/facebookresearch/DensePose) to generate masks. We use [detectron2](https://github.com/facebookresearch/detectron2) to generate densepose. We use [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) to generate the cloth caption and [AniLines-Anime-Lineart-Extractor](https://github.com/zhenglinpan/AniLines-Anime-Lineart-Extractor) to obtain the cloth line map. Thanks to all the contributors!
-
-## 😊 License
-All the materials, including code, checkpoints, and demo, are made available under the [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. You are free to copy, redistribute, remix, transform, and build upon the project for non-commercial purposes, as long as you give appropriate credit and distribute your contributions under the same license.
-
-## ⭐ Star History
-[![Star History Chart](https://api.star-history.com/svg?repos=vivoCameraResearch/Magic-TryOn&type=Date)](https://www.star-history.com/#vivoCameraResearch/Magic-TryOn&Date)
 
 ## 🤩 Citation
 
