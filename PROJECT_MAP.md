@@ -23,7 +23,7 @@ known quirks, read [repository facts](.claude/skills/magic-tryon-expert/referenc
 | `datasets/`                                         | Small sample inputs                                                           | yes                        |
 | `studio/`                                           | Local demo: web page, server, worker                                          | yes                        |
 | `magictryon_turbo/`, `turbo_inference/`, `configs/` | Distilled Turbo variant: training and inference. **Not runnable as released** | yes                        |
-| `.claude/`, `CLAUDE.md`                             | Skills, rules and project instructions                                        | not committed yet          |
+| `.claude/`, `CLAUDE.md`                             | Skills, rules and project instructions                                        | yes                        |
 | `requirements.txt`, `environment.yaml`              | Official Linux environment                                                    | yes                        |
 | `asset/`                                            | README images and the studio icon                                             | yes                        |
 | `weights/`                                          | Checkpoints. Only `MagicTryOn_1.3B` is present on this Mac                    | ignored                    |
